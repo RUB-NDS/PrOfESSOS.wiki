@@ -18,6 +18,3 @@ In the lower part of the picture, the Client Parameters can be entered by the te
 6. `User Profile URL` is a seperate page on the Client which contains the needle values. This is needed in case the `Success URL` does not contain the needle values directly.
 
 For example values go to the [demo page](https://openid.sso-security.de/rp-verifier.html), load the demo config and execute the learn phase.
-
-
-TODO
