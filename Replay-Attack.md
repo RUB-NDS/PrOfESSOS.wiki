@@ -6,7 +6,7 @@ Body:     {
   --> "exp": 1444148908,       <--
   --> "iat": 1444148308,       <--
   --> "nonce": "40c6b33b9a2e", <--
-      "aud": "http://client.com/",
+      "aud": "client_id",
       }
 Signature: AF45JF93LKD76D....
 ```
