@@ -1,0 +1,13 @@
+Issuer Confusion is an attack which targets the Discovery phase of the protocol and bypasses the verification check specified in the OIDC Specification, Section 3.1.3.7: ”The Issuer Identifier for the OpenID Provider (which is typically obtained during Discovery) MUST exactly match the value of the iss (issuer) Claim.“.
+
+#### Attack Scenario & Impact
+
+![issuerconfusion](https://cloud.githubusercontent.com/assets/1998723/17030008/e9bc5708-4f6d-11e6-95e0-daf2449ef29d.png)*The Attacker OP sets the `issuer` parameter to an during the Discovery phase. As a result the Client can be confused that the controls the identities of the Honest OP.*
+
+To perform an Issuer Confusion attack an attacker has to act as an End-User and an Attacker OP simultaneously. The Attacker OP however, issues tokens containing the email address of the victim in order to log in his/her account on the Client.
+
+If the `issuer` claim verification by a Client is not handled correctly, an attacker may be able to login as an arbitrary End-User of this application: To perform an Issuer Confusion attack an attacker has to act as an End-User and an simultaneously. Let the identity of the victim be represented by *I**D*<sub>*V*</sub> = *s**u**b*<sub>*V*</sub> : *i**s**s*<sub>*V*</sub> and the identity of the attacker by *I**D*<sub>*A*</sub> = *s**u**b*<sub>*A*</sub> : *i**s**s*<sub>*A*</sub> with *i**s**s*<sub>*V*</sub> and *i**s**s**u**e**r*<sub>*V*</sub> (being the claim of the Provider’s Configuration Discovery Response) belonging to *O**P*<sub>*V*</sub> and *i**s**s*<sub>*A*</sub> and *i**s**s**u**e**r*<sub>*A*</sub> belonging to *O**P*<sub>*A*</sub>. In theory, *O**P*<sub>*A*</sub> should not be able to send a valid Configuration Discovery Response *c**d**r*<sup>\*</sup> containing *i**s**s**u**e**r*<sub>*V*</sub>. In the attack however, the attacker uses her *O**P*<sub>*A*</sub> to send exactly *c**d**r*<sup>\*</sup> to a Client with which her victim is registered. If the Client accepts *c**d**r*<sup>\*</sup> and later on compares the claim of the ID Token (which also contains *i**s**s*<sub>*V*</sub>) to *i**s**s**u**e**r*<sub>*V*</sub> from *c**d**r*<sup>\*</sup> the attack is successful (and the attacker should be logged in with *I**D*<sub>*V*</sub>).
+
+#### Attack Defense
+
+The OIDC Discovery Specification clearly states in Section 3 that “If Issuer discovery is supported (see Section 2), this value MUST be identical to the issuer value returned by WebFinger. This also MUST be identical to the iss Claim value in ID Tokens issued from this Issuer.”
