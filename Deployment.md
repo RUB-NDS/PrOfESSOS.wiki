@@ -4,6 +4,7 @@ PrOfESSOS is based on JavaEE technology so you need a Java Application Server pr
 
 PrOfESSOS uses separate domains to distinguish Honest and Evil OP, so you need to set up the domain names and get certificates for them. The Controller page and the REST interfaces should be served from a third host, however serving via HTTPS is not strictly necessary for this endpoint.
 
+A step by step guide on how to deploy and configure PrOfESSOS can be found [here](https://github.com/RUB-NDS/PrOfESSOS/wiki/Setup%20Instructions).
 
 # Compilation
 
