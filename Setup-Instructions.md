@@ -123,13 +123,13 @@ To make sure the WebApp correctly handles the different domains used by PrOfESSO
 
 ```
 ServerName openid.example.org
-RewriteRule ^/.* http://localhost:8080/opiv$0
+RewriteRule ^/.* http://localhost:8080$0
 
 ServerName honest-idp.example.org
-RewriteRule ^/.* http://localhost:8080/opiv/dispatch$0
+RewriteRule ^/.* http://localhost:8080/dispatch$0
 
 ServerName attack-idp.example.org
-RewriteRule ^/.* http://localhost:8080/opiv/dispatch$0
+RewriteRule ^/.* http://localhost:8080/dispatch$0
 ```
 Here, port `8080` is where WildFly is configured to listen on.
 
@@ -151,7 +151,7 @@ LogFormat "%h %l %u %t %{REQUEST_SCHEME}x://%{Host}i \"%r\" %>s %b" combined_hos
 
     ProxyPreserveHost On
 
-    # RewriteRule ^/.* http://localhost:8080/opiv/dispatch$0 [L,P]
+    # RewriteRule ^/.* http://localhost:8080/dispatch$0 [L,P]
     RewriteRule ^/.* https://openid.example.org$0 [L,R]
 
 </VirtualHost>
@@ -176,7 +176,7 @@ LogFormat "%h %l %u %t %{REQUEST_SCHEME}x://%{Host}i \"%r\" %>s %b" combined_hos
     # route newcomers directly to the RP Test site
     RewriteRule ^/$ /rp-verifier.html [L,R]
 
-    #RewriteRule ^/.* http://localhost:8080/opiv$0 [L,P]
+    #RewriteRule ^/.* http://localhost:8080$0 [L,P]
 
     # Possible values include: debug, info, notice, warn, error, crit, alert, emerg
     LogLevel warn
@@ -200,7 +200,7 @@ LogFormat "%h %l %u %t %{REQUEST_SCHEME}x://%{Host}i \"%r\" %>s %b" combined_hos
 
     ProxyPreserveHost On
 
-    # RewriteRule ^/.* http://localhost:8080/opiv/dispatch$0 [L,P]
+    # RewriteRule ^/.* http://localhost:8080/dispatch$0 [L,P]
     RewriteRule ^/.* https://honest-idp.example.org$0 [L,R]
 
     # Possible values include: debug, info, notice, warn, error, crit, alert, emerg
@@ -227,7 +227,7 @@ LogFormat "%h %l %u %t %{REQUEST_SCHEME}x://%{Host}i \"%r\" %>s %b" combined_hos
 
     ProxyPreserveHost On
 
-    RewriteRule ^/.* http://localhost:8080/opiv/dispatch$0 [L,P]
+    RewriteRule ^/.* http://localhost:8080/dispatch$0 [L,P]
 
     # Possible values include: debug, info, notice, warn, error, crit, alert, emerg
     LogLevel warn
@@ -251,7 +251,7 @@ LogFormat "%h %l %u %t %{REQUEST_SCHEME}x://%{Host}i \"%r\" %>s %b" combined_hos
 
     ProxyPreserveHost On
 
-    # RewriteRule ^/.* http://localhost:8080/opiv/dispatch$0 [L,P]
+    # RewriteRule ^/.* http://localhost:8080/dispatch$0 [L,P]
     RewriteRule ^/.* https://attack-idp.example.org$0 [L,R]
 
     # Possible values include: debug, info, notice, warn, error, crit, alert, emerg
@@ -278,7 +278,7 @@ LogFormat "%h %l %u %t %{REQUEST_SCHEME}x://%{Host}i \"%r\" %>s %b" combined_hos
 
     ProxyPreserveHost On
 
-    RewriteRule ^/.* http://localhost:8080/opiv/dispatch$0 [L,P]
+    RewriteRule ^/.* http://localhost:8080/dispatch$0 [L,P]
 
     # Possible values include: debug, info, notice, warn, error, crit, alert, emerg
     LogLevel warn
